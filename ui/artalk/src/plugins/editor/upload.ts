@@ -1,23 +1,24 @@
 import type PlugKit from './_kit'
 import EditorPlugin from './_plug'
-import * as Utils from '@/lib/utils'
 import $t from '@/i18n'
+import * as Utils from '@/lib/utils'
 
 /** 允许的图片格式 */
 const AllowImgExts = ['png', 'jpg', 'jpeg', 'gif', 'bmp', 'svg', 'webp']
 
 export default class Upload extends EditorPlugin {
+  pendingUploads = 0
+  private disposed = false
   private $imgUploadInput?: HTMLInputElement
-  private uploadingCount = 0
-
-  isUploading() {
-    return this.uploadingCount > 0
-  }
 
   constructor(kit: PlugKit) {
     super(kit)
 
     this.kit.useMounted(() => this.init())
+    this.kit.useUnmounted(() => {
+      this.disposed = true
+      this.$imgUploadInput?.remove()
+    })
 
     this.initDragImg()
   }
@@ -101,6 +102,14 @@ export default class Upload extends EditorPlugin {
   }
 
   async uploadImg(file: File) {
+    if (this.disposed) return
+    const identity = () => {
+      const { name, email } = this.kit.useUser().getData()
+      return JSON.stringify([name, email])
+    }
+    const viewer = identity()
+    // Login verification may refresh this viewer's token while retrying upload.
+    const active = () => !this.disposed && viewer === identity()
     const fileExt = /[^.]+$/.exec(file.name)
     if (!fileExt || !AllowImgExts.includes(String(fileExt[0]).toLowerCase())) return
 
@@ -116,51 +125,50 @@ export default class Upload extends EditorPlugin {
 
     // 插入占位加载文字
     const uploadPlaceholderTxt = `${insertPrefix}![](Uploading ${file.name}...)`
-    this.kit.useEditor().insertContent(uploadPlaceholderTxt)
-
-    this.uploadingCount++
+    // 上传图片
+    let resp: { public_url: string } | undefined
+    this.pendingUploads++
     try {
-      // 上传图片
-      let resp: { public_url: string } | undefined
-      try {
-        const customUploaderFn = this.kit.useConf().imgUploader
-        if (!customUploaderFn) {
-          // 使用 Artalk 进行图片上传
-          resp = (await this.kit.useApi().upload.upload({ file })).data
-        } else {
-          // 使用自定义的图片上传器
-          resp = { public_url: await customUploaderFn(file) }
-        }
-      } catch (err: any) {
-        console.error(err)
-        this.kit.useEditor().showNotify(`${$t('uploadFail')}: ${err.message}`, 'e')
-      }
-      if (!!resp && resp.public_url) {
-        let imgURL = resp.public_url as string
-
-        // 若为相对路径，加上 artalk server
-        if (!Utils.isValidURL(imgURL))
-          imgURL = Utils.getURLBasedOnApi({
-            base: this.kit.useConf().server,
-            path: imgURL,
-          })
-
-        // 上传成功插入图片
-        this.kit
-          .useEditor()
-          .setContent(
-            this.kit
-              .useUI()
-              .$textarea.value.replace(uploadPlaceholderTxt, `${insertPrefix}![](${imgURL})`),
-          )
+      this.kit.useEditor().insertContent(uploadPlaceholderTxt)
+      const customUploaderFn = this.kit.useConf().imgUploader
+      if (!customUploaderFn) {
+        // 使用 Artalk 进行图片上传
+        resp = (await this.kit.useApi().upload.upload({ file })).data
       } else {
-        // 上传失败删除加载文字
-        this.kit
-          .useEditor()
-          .setContent(this.kit.useUI().$textarea.value.replace(uploadPlaceholderTxt, ''))
+        // 使用自定义的图片上传器
+        resp = { public_url: await customUploaderFn(file) }
       }
+    } catch (err: any) {
+      if (!active()) return
+      console.error(err)
+      this.kit.useEditor().showNotify(`${$t('uploadFail')}: ${err.message}`, 'e')
     } finally {
-      this.uploadingCount--
+      this.pendingUploads--
+    }
+    if (!active()) return
+    if (!!resp && resp.public_url) {
+      let imgURL = resp.public_url as string
+
+      // 若为相对路径，加上 artalk server
+      if (!Utils.isValidURL(imgURL))
+        imgURL = Utils.getURLBasedOnApi({
+          base: this.kit.useConf().server,
+          path: imgURL,
+        })
+
+      // 上传成功插入图片
+      this.kit
+        .useEditor()
+        .setContent(
+          this.kit
+            .useUI()
+            .$textarea.value.replace(uploadPlaceholderTxt, `${insertPrefix}![](${imgURL})`),
+        )
+    } else {
+      // 上传失败删除加载文字
+      this.kit
+        .useEditor()
+        .setContent(this.kit.useUI().$textarea.value.replace(uploadPlaceholderTxt, ''))
     }
   }
 }

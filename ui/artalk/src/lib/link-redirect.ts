@@ -13,7 +13,8 @@ export function getRedirectTemplate(): string | undefined {
  * Returns the original URL if no template is set or if the URL is same-origin.
  */
 export function applyRedirectTemplate(url: string): string {
-  url = url.replace(/[^\x00-\xFF]/g, '')
+  // 仅保留 Latin-1 字符（0x00-0xFF），去掉中文、表情等，避免编码问题
+  url = url.replace(/[\u0100-\uFFFF]/g, '')
   if (!currentRedirectTemplate || !url) return url
   try {
     const linkOrigin = new URL(url).origin

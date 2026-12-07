@@ -17,6 +17,7 @@ export function imgBody(checker: CheckerCtx) {
       .getApi()
       .captcha.getCaptcha()
       .then((res) => {
+        if (checker.isDisposed?.()) return
         imgEl!.setAttribute('src', res.data.img_data)
       })
       .catch((err) => {
@@ -55,6 +56,9 @@ export function iframeBody(checker: CheckerCtx) {
     checker.triggerSuccess()
   }
   window.addEventListener('message', onMessage)
+  checker.onDispose?.(() => {
+    window.removeEventListener('message', onMessage)
+  })
 
   $closeBtn.onclick = () => {
     window.removeEventListener('message', onMessage)

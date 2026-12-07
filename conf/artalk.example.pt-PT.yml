@@ -96,6 +96,17 @@ moderator:
       - ./data/keywords_1.txt
     file_sep: "\n"
     replace_to: x
+  ai:
+    enabled: false
+    type: openai
+    endpoint: "https://api.openai.com/v1/chat/completions"
+    api_key: ""
+    model: "abcd"
+    system_prompt: "You are a spam content detector. Determine if the given comment is spam or an advertisement. Reply with a JSON object: {\"result\": true, \"reason\": \"brief explanation\"} for spam, or {\"result\": false, \"reason\": \"\"} for not spam."
+    user_prompt: "{{content}}"
+    thinking: false
+    json_output: false
+    max_tokens: 1024
 
 # Captcha
 captcha:
@@ -163,6 +174,7 @@ admin_notify:
   telegram:
     enabled: false
     api_token: ""
+    api_endpoint: ""
     receivers:
       - 7777777
   bark:

@@ -17,11 +17,11 @@ export default defineLocaleExternal(
     preview: 'Önizleme',
     uploadImage: 'Görsel Yükle',
     uploadFail: 'Yükleme Başarısız',
+    uploadPending: 'Lütfen görsellerin yüklenmesini bekleyin.',
     commentFail: 'Yorum yapma başarısız',
     restoredMsg: 'İçerik geri yüklendi',
     onlyAdminCanReply: 'Sadece yönetici yanıtlayabilir',
     uploadLoginMsg: 'Yüklemek için lütfen adınızı ve e-postanızı girin',
-    uploadingWaitMsg: 'Lütfen görsel yüklemesinin tamamlanmasını bekleyin',
     refresh: 'Yenile',
 
     /* List */

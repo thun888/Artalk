@@ -17,11 +17,11 @@ export default defineLocaleExternal(
     preview: 'Предпросмотр',
     uploadImage: 'Загрузить изображение',
     uploadFail: 'Ошибка загрузки',
+    uploadPending: 'Дождитесь окончания загрузки изображений.',
     commentFail: 'Не удалось оставить комментарий',
     restoredMsg: 'Содержимое было восстановлено',
     onlyAdminCanReply: 'Только администратор может ответить',
     uploadLoginMsg: 'Пожалуйста, введите имя и электронную почту для загрузки',
-    uploadingWaitMsg: 'Пожалуйста, дождитесь завершения загрузки изображения',
     refresh: 'Обновить',
 
     /* List */

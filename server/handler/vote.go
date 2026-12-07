@@ -20,7 +20,7 @@ type ResponseVote struct {
 	Down          int    `json:"down"`
 	IsUp          bool   `json:"is_up"`
 	IsDown        bool   `json:"is_down"`
-	AdminUp       bool   `json:"admin_up"`
+	AdminUp       bool   `json:"admin_up,omitempty"`
 	AdminBadgeName string `json:"admin_badge_name,omitempty"`
 }
 

@@ -37,7 +37,24 @@ export interface CommonJSONResult {
 
 export type CommonMap = Record<string, any>
 
-export interface EntityCookedComment {
+export interface EntityAdminUserDTO {
+  badge_color: string
+  badge_name: string
+  comment_count: number
+  email: string
+  id: number
+  is_admin: boolean
+  is_in_conf: boolean
+  last_ip: string
+  last_ua: string
+  link: string
+  name: string
+  receive_email: boolean
+}
+
+export interface EntityCommentDTO {
+  admin_badge_name?: string
+  admin_up?: boolean
   badge_color: string
   badge_name: string
   content: string
@@ -62,11 +79,9 @@ export interface EntityCookedComment {
   visible: boolean
   vote_down: number
   vote_up: number
-  admin_up: boolean
-  admin_badge_name?: string
 }
 
-export interface EntityCookedNotify {
+export interface EntityNotifyDTO {
   comment_id: number
   id: number
   is_emailed: boolean
@@ -75,7 +90,7 @@ export interface EntityCookedNotify {
   user_id: number
 }
 
-export interface EntityCookedPage {
+export interface EntityPageDTO {
   admin_only: boolean
   date: string
   id: number
@@ -88,7 +103,7 @@ export interface EntityCookedPage {
   vote_up: number
 }
 
-export interface EntityCookedSite {
+export interface EntitySiteDTO {
   external_link_redirect_template?: string
   first_url: string
   id: number
@@ -97,27 +112,12 @@ export interface EntityCookedSite {
   urls_raw: string
 }
 
-export interface EntityCookedUser {
+export interface EntityUserDTO {
   badge_color: string
   badge_name: string
   email: string
   id: number
   is_admin: boolean
-  link: string
-  name: string
-  receive_email: boolean
-}
-
-export interface EntityCookedUserForAdmin {
-  badge_color: string
-  badge_name: string
-  comment_count: number
-  email: string
-  id: number
-  is_admin: boolean
-  is_in_conf: boolean
-  last_ip: string
-  last_ua: string
   link: string
   name: string
   receive_email: boolean
@@ -231,7 +231,7 @@ export interface HandlerParamsSettingApply {
 
 export interface HandlerParamsSiteCreate {
   /** External link redirect template */
-  external_link_redirect_template?: string
+  external_link_redirect_template: string
   /** The site name */
   name: string
   /** The site urls */
@@ -240,7 +240,7 @@ export interface HandlerParamsSiteCreate {
 
 export interface HandlerParamsSiteUpdate {
   /** External link redirect template */
-  external_link_redirect_template?: string
+  external_link_redirect_template: string
   /** Updated site name */
   name: string
   /** Updated site urls */
@@ -349,7 +349,7 @@ export interface HandlerRequestUserInfoUpdate {
 
 export interface HandlerResponseAdminUserList {
   count: number
-  users: EntityCookedUserForAdmin[]
+  users: EntityAdminUserDTO[]
 }
 
 export interface HandlerResponseAuthDataMergeApply {
@@ -371,10 +371,13 @@ export interface HandlerResponseCaptchaGet {
 }
 
 export interface HandlerResponseCaptchaStatus {
+  ip?: string
   is_pass: boolean
 }
 
 export interface HandlerResponseCommentCreate {
+  admin_badge_name?: string
+  admin_up?: boolean
   badge_color: string
   badge_name: string
   content: string
@@ -403,20 +406,22 @@ export interface HandlerResponseCommentCreate {
 
 export interface HandlerResponseCommentGet {
   /** The comment detail */
-  comment: EntityCookedComment
+  comment: EntityCommentDTO
   /** The reply comment if exists (like reply) */
-  reply_comment: EntityCookedComment
+  reply_comment: EntityCommentDTO
 }
 
 export interface HandlerResponseCommentList {
-  comments: EntityCookedComment[]
+  comments: EntityCommentDTO[]
   count: number
-  page?: EntityCookedPage
+  page?: EntityPageDTO
   roots_count: number
   site_external_link_redirect_tpl?: string
 }
 
 export interface HandlerResponseCommentUpdate {
+  admin_badge_name?: string
+  admin_up?: boolean
   badge_color: string
   badge_name: string
   content: string
@@ -458,7 +463,7 @@ export interface HandlerResponseConfDomain {
 
 export interface HandlerResponseNotifyList {
   count: number
-  notifies: EntityCookedNotify[]
+  notifies: EntityNotifyDTO[]
 }
 
 export interface HandlerResponsePageFetch {
@@ -487,7 +492,7 @@ export interface HandlerResponsePageFetchStatus {
 
 export interface HandlerResponsePageList {
   count: number
-  pages: EntityCookedPage[]
+  pages: EntityPageDTO[]
 }
 
 export interface HandlerResponsePagePV {
@@ -517,6 +522,7 @@ export interface HandlerResponseSettingTemplate {
 }
 
 export interface HandlerResponseSiteCreate {
+  external_link_redirect_template?: string
   first_url: string
   id: number
   name: string
@@ -526,10 +532,11 @@ export interface HandlerResponseSiteCreate {
 
 export interface HandlerResponseSiteList {
   count: number
-  sites: EntityCookedSite[]
+  sites: EntitySiteDTO[]
 }
 
 export interface HandlerResponseSiteUpdate {
+  external_link_redirect_template?: string
   first_url: string
   id: number
   name: string
@@ -570,18 +577,18 @@ export interface HandlerResponseUserCreate {
 
 export interface HandlerResponseUserInfo {
   is_login: boolean
-  notifies: EntityCookedNotify[]
+  notifies: EntityNotifyDTO[]
   notifies_count: number
-  user: EntityCookedUser
+  user: EntityUserDTO
 }
 
 export interface HandlerResponseUserInfoUpdate {
-  user: EntityCookedUser
+  user: EntityUserDTO
 }
 
 export interface HandlerResponseUserLogin {
   token: string
-  user: EntityCookedUser
+  user: EntityUserDTO
 }
 
 export interface HandlerResponseUserStatus {
@@ -605,12 +612,12 @@ export interface HandlerResponseUserUpdate {
 }
 
 export interface HandlerResponseVote {
+  admin_badge_name?: string
+  admin_up?: boolean
   down: number
   is_down: boolean
   is_up: boolean
   up: number
-  admin_up: boolean
-  admin_badge_name?: string
 }
 
 export type QueryParamsType = Record<string | number, any>
@@ -2096,6 +2103,7 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     getStats: (
       type:
         | 'latest_comments'
+        | 'latest_distinct_user_comments'
         | 'latest_pages'
         | 'pv_most_pages'
         | 'comment_most_pages'

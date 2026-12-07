@@ -17,11 +17,11 @@ export default defineLocaleExternal(
     preview: 'プレビュー',
     uploadImage: '画像をアップロード',
     uploadFail: 'アップロードに失敗しました',
+    uploadPending: '画像のアップロードが完了するまでお待ちください。',
     commentFail: 'コメントに失敗しました',
     restoredMsg: '内容が自動的に復元されました',
     onlyAdminCanReply: '管理者のみがコメントできます',
     uploadLoginMsg: '名前とメールアドレスを入力してからアップロードしてください',
-    uploadingWaitMsg: '画像のアップロードが完了するまでお待ちください',
     refresh: '更新',
 
     /* List */

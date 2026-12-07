@@ -17,11 +17,11 @@ export default defineLocaleExternal(
     preview: 'Aperçu',
     uploadImage: 'Télécharger une image',
     uploadFail: 'Échec du téléchargement',
+    uploadPending: 'Veuillez attendre la fin de l’envoi des images.',
     commentFail: 'Échec du commentaire',
     restoredMsg: 'Le contenu a été restauré',
     onlyAdminCanReply: 'Seul l’administrateur peut répondre',
     uploadLoginMsg: 'Veuillez remplir votre nom et email pour télécharger',
-    uploadingWaitMsg: "Veuillez attendre la fin du téléchargement de l'image",
     refresh: 'Rafraîchir',
 
     /* List */

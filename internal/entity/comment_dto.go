@@ -1,6 +1,6 @@
 package entity
 
-type CookedComment struct {
+type CommentDTO struct {
 	ID             uint   `json:"id"`
 	Content        string `json:"content"`
 	ContentMarked  string `json:"content_marked"`
@@ -23,7 +23,7 @@ type CookedComment struct {
 	Visible        bool   `json:"visible"`
 	VoteUp         int    `json:"vote_up"`
 	VoteDown       int    `json:"vote_down"`
-	AdminUp        bool   `json:"admin_up"`
+	AdminUp        bool   `json:"admin_up,omitempty"`
 	AdminBadgeName string `json:"admin_badge_name,omitempty"`
 	PageKey        string `json:"page_key"`
 	PageURL        string `json:"page_url"`

@@ -49,8 +49,52 @@ definitions:
   common.Map:
     additionalProperties: true
     type: object
-  entity.CookedComment:
+  entity.AdminUserDTO:
     properties:
+      badge_color:
+        type: string
+      badge_name:
+        type: string
+      comment_count:
+        type: integer
+      email:
+        type: string
+      id:
+        type: integer
+      is_admin:
+        type: boolean
+      is_in_conf:
+        type: boolean
+      last_ip:
+        type: string
+      last_ua:
+        type: string
+      link:
+        type: string
+      name:
+        type: string
+      receive_email:
+        type: boolean
+    required:
+    - badge_color
+    - badge_name
+    - comment_count
+    - email
+    - id
+    - is_admin
+    - is_in_conf
+    - last_ip
+    - last_ua
+    - link
+    - name
+    - receive_email
+    type: object
+  entity.CommentDTO:
+    properties:
+      admin_badge_name:
+        type: string
+      admin_up:
+        type: boolean
       badge_color:
         type: string
       badge_name:
@@ -124,7 +168,7 @@ definitions:
     - vote_down
     - vote_up
     type: object
-  entity.CookedNotify:
+  entity.NotifyDTO:
     properties:
       comment_id:
         type: integer
@@ -146,7 +190,7 @@ definitions:
     - read_link
     - user_id
     type: object
-  entity.CookedPage:
+  entity.PageDTO:
     properties:
       admin_only:
         type: boolean
@@ -180,8 +224,10 @@ definitions:
     - vote_down
     - vote_up
     type: object
-  entity.CookedSite:
+  entity.SiteDTO:
     properties:
+      external_link_redirect_template:
+        type: string
       first_url:
         type: string
       id:
@@ -201,7 +247,7 @@ definitions:
     - urls
     - urls_raw
     type: object
-  entity.CookedUser:
+  entity.UserDTO:
     properties:
       badge_color:
         type: string
@@ -225,46 +271,6 @@ definitions:
     - email
     - id
     - is_admin
-    - link
-    - name
-    - receive_email
-    type: object
-  entity.CookedUserForAdmin:
-    properties:
-      badge_color:
-        type: string
-      badge_name:
-        type: string
-      comment_count:
-        type: integer
-      email:
-        type: string
-      id:
-        type: integer
-      is_admin:
-        type: boolean
-      is_in_conf:
-        type: boolean
-      last_ip:
-        type: string
-      last_ua:
-        type: string
-      link:
-        type: string
-      name:
-        type: string
-      receive_email:
-        type: boolean
-    required:
-    - badge_color
-    - badge_name
-    - comment_count
-    - email
-    - id
-    - is_admin
-    - is_in_conf
-    - last_ip
-    - last_ua
     - link
     - name
     - receive_email
@@ -449,6 +455,9 @@ definitions:
     type: object
   handler.ParamsSiteCreate:
     properties:
+      external_link_redirect_template:
+        description: External link redirect template
+        type: string
       name:
         description: The site name
         type: string
@@ -458,11 +467,15 @@ definitions:
           type: string
         type: array
     required:
+    - external_link_redirect_template
     - name
     - urls
     type: object
   handler.ParamsSiteUpdate:
     properties:
+      external_link_redirect_template:
+        description: External link redirect template
+        type: string
       name:
         description: Updated site name
         type: string
@@ -472,6 +485,7 @@ definitions:
           type: string
         type: array
     required:
+    - external_link_redirect_template
     - name
     - urls
     type: object
@@ -649,7 +663,7 @@ definitions:
         type: integer
       users:
         items:
-          $ref: '#/definitions/entity.CookedUserForAdmin'
+          $ref: '#/definitions/entity.AdminUserDTO'
         type: array
     required:
     - count
@@ -696,6 +710,8 @@ definitions:
     type: object
   handler.ResponseCaptchaStatus:
     properties:
+      ip:
+        type: string
       is_pass:
         type: boolean
     required:
@@ -703,6 +719,10 @@ definitions:
     type: object
   handler.ResponseCommentCreate:
     properties:
+      admin_badge_name:
+        type: string
+      admin_up:
+        type: boolean
       badge_color:
         type: string
       badge_name:
@@ -780,11 +800,11 @@ definitions:
     properties:
       comment:
         allOf:
-        - $ref: '#/definitions/entity.CookedComment'
+        - $ref: '#/definitions/entity.CommentDTO'
         description: The comment detail
       reply_comment:
         allOf:
-        - $ref: '#/definitions/entity.CookedComment'
+        - $ref: '#/definitions/entity.CommentDTO'
         description: The reply comment if exists (like reply)
     required:
     - comment
@@ -794,14 +814,16 @@ definitions:
     properties:
       comments:
         items:
-          $ref: '#/definitions/entity.CookedComment'
+          $ref: '#/definitions/entity.CommentDTO'
         type: array
       count:
         type: integer
       page:
-        $ref: '#/definitions/entity.CookedPage'
+        $ref: '#/definitions/entity.PageDTO'
       roots_count:
         type: integer
+      site_external_link_redirect_tpl:
+        type: string
     required:
     - comments
     - count
@@ -809,6 +831,10 @@ definitions:
     type: object
   handler.ResponseCommentUpdate:
     properties:
+      admin_badge_name:
+        type: string
+      admin_up:
+        type: boolean
       badge_color:
         type: string
       badge_name:
@@ -914,7 +940,7 @@ definitions:
         type: integer
       notifies:
         items:
-          $ref: '#/definitions/entity.CookedNotify'
+          $ref: '#/definitions/entity.NotifyDTO'
         type: array
     required:
     - count
@@ -980,7 +1006,7 @@ definitions:
         type: integer
       pages:
         items:
-          $ref: '#/definitions/entity.CookedPage'
+          $ref: '#/definitions/entity.PageDTO'
         type: array
     required:
     - count
@@ -1048,6 +1074,8 @@ definitions:
     type: object
   handler.ResponseSiteCreate:
     properties:
+      external_link_redirect_template:
+        type: string
       first_url:
         type: string
       id:
@@ -1073,7 +1101,7 @@ definitions:
         type: integer
       sites:
         items:
-          $ref: '#/definitions/entity.CookedSite'
+          $ref: '#/definitions/entity.SiteDTO'
         type: array
     required:
     - count
@@ -1081,6 +1109,8 @@ definitions:
     type: object
   handler.ResponseSiteUpdate:
     properties:
+      external_link_redirect_template:
+        type: string
       first_url:
         type: string
       id:
@@ -1175,12 +1205,12 @@ definitions:
         type: boolean
       notifies:
         items:
-          $ref: '#/definitions/entity.CookedNotify'
+          $ref: '#/definitions/entity.NotifyDTO'
         type: array
       notifies_count:
         type: integer
       user:
-        $ref: '#/definitions/entity.CookedUser'
+        $ref: '#/definitions/entity.UserDTO'
     required:
     - is_login
     - notifies
@@ -1190,7 +1220,7 @@ definitions:
   handler.ResponseUserInfoUpdate:
     properties:
       user:
-        $ref: '#/definitions/entity.CookedUser'
+        $ref: '#/definitions/entity.UserDTO'
     required:
     - user
     type: object
@@ -1199,7 +1229,7 @@ definitions:
       token:
         type: string
       user:
-        $ref: '#/definitions/entity.CookedUser'
+        $ref: '#/definitions/entity.UserDTO'
     required:
     - token
     - user
@@ -1256,6 +1286,10 @@ definitions:
     type: object
   handler.ResponseVote:
     properties:
+      admin_badge_name:
+        type: string
+      admin_up:
+        type: boolean
       down:
         type: integer
       is_down:
@@ -2791,6 +2825,7 @@ paths:
       - description: The type of statistics
         enum:
         - latest_comments
+        - latest_distinct_user_comments
         - latest_pages
         - pv_most_pages
         - comment_most_pages

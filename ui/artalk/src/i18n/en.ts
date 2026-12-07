@@ -12,12 +12,12 @@ const en = {
   emoticon: 'Emoji',
   preview: 'Preview',
   uploadImage: 'Upload Image',
+  uploadPending: 'Please wait for the image upload to finish.',
   uploadFail: 'Upload Failed',
   commentFail: 'Failed to comment',
   restoredMsg: 'Content has been restored',
   onlyAdminCanReply: 'Only admin can reply',
   uploadLoginMsg: 'Please fill in your name and email to upload',
-  uploadingWaitMsg: 'Please wait for the image upload to complete',
   refresh: 'Refresh',
 
   /* List */
@@ -107,7 +107,7 @@ const en = {
   deleting: 'Deleting',
   deleteFail: 'Delete Failed',
   reqGot: 'Request got',
-  reqAborted: 'Request timed out or terminated unexpectedly',
+  reqAborted: 'The request failed. Please try again.',
   updateMsg: 'Please update Artalk {name} to get the best experience!',
   currentVersion: 'Current Version',
   ignore: 'Ignore',
