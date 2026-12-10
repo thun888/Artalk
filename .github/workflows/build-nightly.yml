@@ -42,7 +42,7 @@ jobs:
         if: github.event_name == 'schedule'
         run: |
           if [[ "$(git log --since='24 hours ago' --oneline | wc -l)" -eq 0 ]] || \
-            [[ "$GITHUB_REPOSITORY" != "ArtalkJS/Artalk" ]]; then
+            [[ "$GITHUB_REPOSITORY" != "thun888/Artalk" ]]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -345,7 +345,7 @@ jobs:
 
           > [!NOTE]
           > The Nightly version is automatically built from the latest code and may be unstable.
-          > Docker users can run `docker pull artalk/artalk-go:nightly` to get this build.
+          > Docker users can run `docker pull thun888/artalk-go:nightly` to get this build.
           EOF
 
       - name: Calculate checksums
