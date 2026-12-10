@@ -467,7 +467,6 @@ definitions:
           type: string
         type: array
     required:
-    - external_link_redirect_template
     - name
     - urls
     type: object
@@ -485,7 +484,6 @@ definitions:
           type: string
         type: array
     required:
-    - external_link_redirect_template
     - name
     - urls
     type: object

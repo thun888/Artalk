@@ -4565,7 +4565,6 @@
         "handler.ParamsSiteCreate": {
             "type": "object",
             "required": [
-                "external_link_redirect_template",
                 "name",
                 "urls"
             ],
@@ -4590,7 +4589,6 @@
         "handler.ParamsSiteUpdate": {
             "type": "object",
             "required": [
-                "external_link_redirect_template",
                 "name",
                 "urls"
             ],

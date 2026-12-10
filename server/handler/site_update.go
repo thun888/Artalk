@@ -15,7 +15,7 @@ import (
 type ParamsSiteUpdate struct {
 	Name                         string   `json:"name" validate:"required"` // Updated site name
 	Urls                         []string `json:"urls" validate:"required"` // Updated site urls
-	ExternalLinkRedirectTemplate string   `json:"external_link_redirect_template"` // External link redirect template
+	ExternalLinkRedirectTemplate string   `json:"external_link_redirect_template,omitempty"` // External link redirect template
 }
 
 type ResponseSiteUpdate struct {

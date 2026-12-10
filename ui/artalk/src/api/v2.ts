@@ -231,7 +231,7 @@ export interface HandlerParamsSettingApply {
 
 export interface HandlerParamsSiteCreate {
   /** External link redirect template */
-  external_link_redirect_template: string
+  external_link_redirect_template?: string
   /** The site name */
   name: string
   /** The site urls */
@@ -240,7 +240,7 @@ export interface HandlerParamsSiteCreate {
 
 export interface HandlerParamsSiteUpdate {
   /** External link redirect template */
-  external_link_redirect_template: string
+  external_link_redirect_template?: string
   /** Updated site name */
   name: string
   /** Updated site urls */

@@ -14,7 +14,7 @@ import (
 type ParamsSiteCreate struct {
 	Name                         string   `json:"name" validate:"required"` // The site name
 	Urls                         []string `json:"urls" validate:"required"` // The site urls
-	ExternalLinkRedirectTemplate string   `json:"external_link_redirect_template"` // External link redirect template
+	ExternalLinkRedirectTemplate string   `json:"external_link_redirect_template,omitempty"` // External link redirect template
 }
 
 type ResponseSiteCreate struct {

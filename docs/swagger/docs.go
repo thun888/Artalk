@@ -4572,7 +4572,6 @@ const docTemplate = `{
         "handler.ParamsSiteCreate": {
             "type": "object",
             "required": [
-                "external_link_redirect_template",
                 "name",
                 "urls"
             ],
@@ -4597,7 +4596,6 @@ const docTemplate = `{
         "handler.ParamsSiteUpdate": {
             "type": "object",
             "required": [
-                "external_link_redirect_template",
                 "name",
                 "urls"
             ],
