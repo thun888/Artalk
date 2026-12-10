@@ -225,6 +225,8 @@ ATK_TRUSTED_DOMAINS_0="https://a.com"
 | **ATK_CAPTCHA_RECAPTCHA_SITE_KEY** | `""` | SiteKey | captcha.recaptcha.site_key (验证码 > reCaptcha > SiteKey) |
 | **ATK_CAPTCHA_TURNSTILE_SECRET_KEY** | `""` | SecretKey | captcha.turnstile.secret_key (验证码 > Turnstile > SecretKey) |
 | **ATK_CAPTCHA_TURNSTILE_SITE_KEY** | `""` | SiteKey | captcha.turnstile.site_key (验证码 > Turnstile > SiteKey) |
+| **ATK_CAPTCHA_VERIFY_KEY** | `"auto"` | 验证键控 ("auto" = 优先使用登录用户/访客身份, 回退 IP; "ip" = 仅使用 IP) | captcha.verify_key (验证码 > 验证键控) |
+| **ATK_CAPTCHA_VERIFY_TTL** | `0` | 验证有效期 (验证通过结果的保持时间. 单位：s, 0 = 一次性) | captcha.verify_ttl (验证码 > 验证有效期) |
 
 
 ## 数据库

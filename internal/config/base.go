@@ -124,6 +124,14 @@ func (conf *Config) normalPatch() {
 		conf.Captcha.CaptchaType = TypeImage
 	}
 
+	if strings.TrimSpace(conf.Captcha.VerifyKey) == "" {
+		conf.Captcha.VerifyKey = "auto"
+	}
+
+	if conf.Captcha.VerifyTTL < 0 {
+		conf.Captcha.VerifyTTL = 0
+	}
+
 	// 图片上传存放路径默认设置
 	if conf.ImgUpload.Path == "" {
 		conf.ImgUpload.Path = "./data/artalk-img/"

@@ -183,6 +183,10 @@ captcha:
   action_limit: 3
   # 重置操作计数器超时 (单位：s, 设为 -1 不重置)
   action_reset: 60
+  # 验证有效期 (验证通过结果的保持时间. 单位：s, 0 = 一次性)
+  verify_ttl: 0
+  # 验证键控 ("auto" = 优先使用登录用户/访客身份, 回退 IP; "ip" = 仅使用 IP)
+  verify_key: auto
   # Turnstile
   # (https://www.cloudflare.com/products/turnstile/)
   turnstile:

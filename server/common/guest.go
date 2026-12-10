@@ -19,6 +19,12 @@ func GuestTokenHash(c *fiber.Ctx) string {
 	if GetTokenByReq(c) != "" {
 		return ""
 	} // Invalid/expired login tokens cannot fall back to a guest.
+	return GuestSecretHash(c)
+}
+
+// GuestSecretHash 与 GuestTokenHash 同源，但不考虑登录态：仅供验证码 ticket
+// 键控推导（见 VerifyKey）使用，归属判定一律走 GuestTokenHash 的互斥约定。
+func GuestSecretHash(c *fiber.Ctx) string {
 	token := c.Get(GuestTokenHeader)
 	if len(token) != 64 {
 		return ""

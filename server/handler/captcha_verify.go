@@ -35,8 +35,11 @@ func CaptchaVerify(app *core.App, router fiber.Router) {
 			return err
 		}
 
+		ip := c.IP()
+		verifyKey := common.VerifyKeyForVerify(app, c)
+
 		// create new captcha checker instance
-		cap := common.NewCaptchaChecker(app, c)
+		cap := common.NewCaptchaChecker(app, c, verifyKey)
 
 		// check user input
 		isPass, err := cap.Check(p.Value)
@@ -49,10 +52,10 @@ func CaptchaVerify(app *core.App, router fiber.Router) {
 		// trigger global event
 		if isPass {
 			// 验证码正确
-			limiter.MarkVerifyPassed(c.IP())
+			limiter.MarkVerifyPassed(ip, verifyKey)
 		} else {
 			// 验证码错误
-			limiter.MarkVerifyFailed(c.IP())
+			limiter.MarkVerifyFailed(ip, verifyKey)
 		}
 
 		// response result

@@ -20,10 +20,17 @@ func (c *ImageChecker) Type() CaptchaType {
 	return Image
 }
 
+func (c *ImageChecker) storeKey() string {
+	if c.User.Key != "" {
+		return c.User.Key
+	}
+	return c.User.IP
+}
+
 func (c *ImageChecker) Check(value string) (bool, error) {
-	return image_captcha.CheckImageCaptchaCode(c.User.IP, value), nil
+	return image_captcha.CheckImageCaptchaCode(c.storeKey(), value), nil
 }
 
 func (c *ImageChecker) Get() ([]byte, error) {
-	return image_captcha.GetNewImageCaptchaBase64(c.User.IP)
+	return image_captcha.GetNewImageCaptchaBase64(c.storeKey())
 }

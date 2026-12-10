@@ -60,6 +60,20 @@ export function iframeBody(checker: CheckerCtx) {
     window.removeEventListener('message', onMessage)
   })
 
+  // iframe 跨域读不到宿主页面的访客密钥，收到其请求后下发密钥哈希
+  const getGuestHash = checker.getOpts().getGuestHash
+  const onHashRequest = (e: MessageEvent) => {
+    if (e.data?.type !== 'atk-guest-hash-request' || e.source !== $iframe.contentWindow) return
+    getGuestHash?.().then((hash) => {
+      if (!hash || checker.isDisposed?.()) return
+      $iframe.contentWindow?.postMessage({ type: 'atk-guest-hash', hash }, '*')
+    })
+  }
+  window.addEventListener('message', onHashRequest)
+  checker.onDispose?.(() => {
+    window.removeEventListener('message', onHashRequest)
+  })
+
   $closeBtn.onclick = () => {
     window.removeEventListener('message', onMessage)
     checker.cancel()

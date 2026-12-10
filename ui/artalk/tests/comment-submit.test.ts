@@ -109,8 +109,8 @@ describe('comment submission compatibility', () => {
       const headers = new Headers(fetch.mock.calls[1][1]?.headers)
       if (action === 'need_login') {
         expect(headers.get('Authorization')).toBe('Bearer verified-token')
-        expect(headers.has('X-Artalk-Guest')).toBe(false)
-      } else expect(headers.has('X-Artalk-Guest')).toBe(true)
+      }
+      expect(headers.has('X-Artalk-Guest')).toBe(true)
     },
   )
 })

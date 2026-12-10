@@ -22,7 +22,7 @@ type ResponseCaptchaGet struct {
 func CaptchaGet(app *core.App, router fiber.Router) {
 	router.Get("/captcha", func(c *fiber.Ctx) error {
 		// create new captcha checker instance
-		cap := common.NewCaptchaChecker(app, c)
+		cap := common.NewCaptchaChecker(app, c, common.VerifyKey(app, c))
 
 		// get new captcha
 		got, err := cap.Get()

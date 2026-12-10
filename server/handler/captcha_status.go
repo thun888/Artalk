@@ -26,7 +26,7 @@ func CaptchaStatus(app *core.App, router fiber.Router) {
 		}
 
 		resp := ResponseCaptchaStatus{
-			IsPass: limiter.IsPass(c.IP()),
+			IsPass: limiter.IsPass(c.IP(), common.VerifyKey(app, c)),
 		}
 		if app.Conf().Debug {
 			resp.IP = c.IP()

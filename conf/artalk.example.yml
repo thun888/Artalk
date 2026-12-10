@@ -182,6 +182,10 @@ captcha:
   action_limit: 3
   # Reset Timeout (timeout to reset action counter. unit: s, set to -1 to disable)
   action_reset: 60
+  # Verification TTL (how long a passed verification remains valid. unit: s, 0 = one-shot)
+  verify_ttl: 0
+  # Verification key ("auto" = prefer logged-in user / guest identity, fallback to IP; "ip" = IP only)
+  verify_key: auto
   # Turnstile
   # (https://www.cloudflare.com/products/turnstile/)
   turnstile:

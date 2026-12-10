@@ -19,6 +19,7 @@ func ActionLimitMiddleware(app *core.App, conf ActionLimitConf) fiber.Handler {
 		AlwaysMode:          app.Conf().Captcha.Always,
 		MaxActionDuringTime: app.Conf().Captcha.ActionLimit,
 		ResetTimeout:        app.Conf().Captcha.ActionReset,
+		VerifyTTL:           app.Conf().Captcha.VerifyTTL,
 	})
 
 	return func(c *fiber.Ctx) error {

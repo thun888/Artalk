@@ -82,6 +82,8 @@ captcha:
   captcha_type: image
   action_limit: 3
   action_reset: 60
+  verify_ttl: 0
+  verify_key: auto
   turnstile:
     site_key: ""
     secret_key: ""

@@ -23,6 +23,12 @@
     <div id="container"></div>
     <script src="https://js.hcaptcha.com/1/api.js?onload=loadHCaptcha" async defer></script>
     <script>
+      let guestHash = ''
+      window.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'atk-guest-hash') guestHash = String(e.data.hash || '')
+      })
+      window.parent.postMessage({ type: 'atk-guest-hash-request' }, '*')
+
       const loadHCaptcha = () => {
         hcaptcha.render('container', {
           sitekey: '{{.site_key}}',
@@ -32,6 +38,7 @@
               headers: {
                 Accept: 'application/json',
                 'Content-Type': 'application/json',
+                ...(guestHash ? { 'X-Artalk-Guest-Hash': guestHash } : {}),
               },
               body: JSON.stringify({ value: token }),
             })

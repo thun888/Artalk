@@ -23,6 +23,12 @@
   <body>
     <div id="container"></div>
     <script>
+      let guestHash = ''
+      window.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'atk-guest-hash') guestHash = String(e.data.hash || '')
+      })
+      window.parent.postMessage({ type: 'atk-guest-hash-request' }, '*')
+
       turnstile.ready(() => {
         turnstile.render('#container', {
           sitekey: '{{.site_key}}',
@@ -32,6 +38,7 @@
               headers: {
                 Accept: 'application/json',
                 'Content-Type': 'application/json',
+                ...(guestHash ? { 'X-Artalk-Guest-Hash': guestHash } : {}),
               },
               body: JSON.stringify({ value: token }),
             })

@@ -55,16 +55,20 @@ func (l *Limiter) increaseCount(ip string) {
 }
 
 // IP 是否验证过验证码 (for 总是需要验证码的选项)
-func (l *Limiter) isVerified(ip string) bool {
-	val, found := l.store.Get(AlwaysModeVerifiedCachePrefix + ip)
+func (l *Limiter) isVerified(key string) bool {
+	val, found := l.store.Get(AlwaysModeVerifiedCachePrefix + key)
 	return found && val == "1"
 }
 
 // 设置 IP 是否验证过验证码 (for 总是需要验证码的选项)
-func (l *Limiter) setVerified(ip string, pass bool) {
+func (l *Limiter) setVerified(key string, pass bool) {
 	val := "0"
 	if pass {
 		val = "1"
 	}
-	l.store.Set(AlwaysModeVerifiedCachePrefix+ip, val)
+	if l.conf.VerifyTTL > 0 {
+		l.store.Set(AlwaysModeVerifiedCachePrefix+key, val, time.Duration(l.conf.VerifyTTL)*time.Second)
+		return
+	}
+	l.store.Set(AlwaysModeVerifiedCachePrefix+key, val)
 }

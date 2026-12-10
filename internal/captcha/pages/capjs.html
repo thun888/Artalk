@@ -38,6 +38,12 @@
     ></cap-widget>
     <p id="error" role="alert"></p>
     <script>
+      let guestHash = ''
+      window.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'atk-guest-hash') guestHash = String(e.data.hash || '')
+      })
+      window.parent.postMessage({ type: 'atk-guest-hash-request' }, '*')
+
       const widget = document.querySelector('cap-widget')
       const error = document.getElementById('error')
       widget.addEventListener('solve', async (event) => {
@@ -45,7 +51,7 @@
         try {
           const response = await fetch(location.pathname.replace(/\/?$/, '/verify'), {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', ...(guestHash ? { 'X-Artalk-Guest-Hash': guestHash } : {}) },
             body: JSON.stringify({ value: event.detail.token }),
           })
           if (!response.ok) throw new Error('Verification failed. Please try again.')

@@ -17,16 +17,18 @@ export const Fetch = async (
 
   if (!headers.get('Authorization')) headers.delete('Authorization')
 
-  // Only comment/notification endpoints need this capability. In particular,
-  // PV, statistics, assets and authentication requests never carry it.
+  // 评论/通知/验证码及受 Limiter 保护的写操作端点需要此能力，
+  // 使验证码 ticket 按稳定身份键控（见服务端 common.VerifyKey）。
+  // PV、统计、静态资源等请求不携带。
   const url = new URL(input instanceof Request ? input.url : String(input), window.location.href)
   const base = new URL(opts.baseURL, window.location.href)
   const path = url.pathname.slice(base.pathname.replace(/\/$/, '').length)
   if (
-    !headers.has('Authorization') &&
     url.origin === base.origin &&
     url.pathname.startsWith(`${base.pathname.replace(/\/$/, '')}/`) &&
-    /^(\/comments(?:\/\d+)?|\/notifies(?:\/read)?|\/user)$/.test(path)
+    /^(\/comments(?:\/\d+)?|\/notifies(?:\/read)?|\/user(?:\/|$)|\/captcha(?:\/|$)|\/votes(?:\/|$)|\/upload(?:\/|$)|\/auth(?:\/|$)|\/sso(?:\/|$))/.test(
+      path,
+    )
   ) {
     const create = path === '/comments' && init?.method?.toUpperCase() === 'POST'
     const guest = opts.getGuestToken?.(create)

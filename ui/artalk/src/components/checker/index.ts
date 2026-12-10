@@ -22,6 +22,8 @@ export interface CheckerLauncherOptions {
   getLayers: () => LayerManager
   getUser: () => UserManager
   getCaptchaIframeURL: () => string
+  /** 访客密钥哈希，经 postMessage 下发给验证码 iframe，供其 verify 请求键控验证状态 */
+  getGuestHash?: () => Promise<string | undefined>
   onReload: () => void
 }
 

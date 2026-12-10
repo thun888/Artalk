@@ -19,14 +19,14 @@ const (
 var captchaStore = simple_cache.New()
 
 // 获取对应 IP 图片验证码正确的值
-func CheckImageCaptchaCode(ip string, code string) bool {
-	realVal, isFound := captchaStore.Get(CaptchaCachePrefix + ip)
+func CheckImageCaptchaCode(key string, code string) bool {
+	realVal, isFound := captchaStore.Get(CaptchaCachePrefix + key)
 	return isFound && strings.EqualFold(realVal.(string), code)
 }
 
 // 获取新验证码 base64 格式图片
 // (调用该函数将销毁原有验证码)
-func GetNewImageCaptchaBase64(ip string) ([]byte, error) {
+func GetNewImageCaptchaBase64(key string) ([]byte, error) {
 	// generate a image
 	pngBuffer := bytes.NewBuffer([]byte{})
 	data, err := captcha.New(160, 40, func(o *captcha.Options) {
@@ -47,12 +47,12 @@ func GetNewImageCaptchaBase64(ip string) ([]byte, error) {
 	base64 := "data:image/png;base64," + base64.StdEncoding.EncodeToString(pngBuffer.Bytes())
 
 	// save real code
-	captchaStore.Set(CaptchaCachePrefix+ip, data.Text, CaptchaExpiration)
+	captchaStore.Set(CaptchaCachePrefix+key, data.Text, CaptchaExpiration)
 
 	return []byte(base64), nil
 }
 
 // 销毁图片验证码
-func InvalidateImageCaptcha(ip string) {
-	captchaStore.Delete(CaptchaCachePrefix + ip)
+func InvalidateImageCaptcha(key string) {
+	captchaStore.Delete(CaptchaCachePrefix + key)
 }

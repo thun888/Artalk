@@ -224,6 +224,8 @@ ATK_TRUSTED_DOMAINS_0="https://a.com"
 | **ATK_CAPTCHA_RECAPTCHA_SITE_KEY** | `""` | SiteKey | captcha.recaptcha.site_key (Captcha > reCaptcha > SiteKey) |
 | **ATK_CAPTCHA_TURNSTILE_SECRET_KEY** | `""` | SecretKey | captcha.turnstile.secret_key (Captcha > Turnstile > SecretKey) |
 | **ATK_CAPTCHA_TURNSTILE_SITE_KEY** | `""` | SiteKey | captcha.turnstile.site_key (Captcha > Turnstile > SiteKey) |
+| **ATK_CAPTCHA_VERIFY_KEY** | `"auto"` | Verification key ("auto" = prefer logged-in user / guest identity, fallback to IP; "ip" = IP only) | captcha.verify_key (Captcha > Verification key) |
+| **ATK_CAPTCHA_VERIFY_TTL** | `0` | Verification TTL (how long a passed verification remains valid. unit: s, 0 = one-shot) | captcha.verify_ttl (Captcha > Verification TTL) |
 
 
 ## Database

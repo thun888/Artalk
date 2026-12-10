@@ -1,5 +1,6 @@
 import type { ArtalkPlugin } from '@/types'
 import { CheckerLauncher } from '@/components/checker'
+import { getGuestTokenHash } from '@/lib/guest'
 
 export const CheckersService: ArtalkPlugin = (ctx) => {
   ctx.provide(
@@ -10,6 +11,7 @@ export const CheckersService: ArtalkPlugin = (ctx) => {
         getLayers: () => layers,
         getUser: () => user,
         onReload: () => ctx.reload(),
+        getGuestHash: () => getGuestTokenHash(config.get().server),
 
         // make sure suffix with a slash, because it will be used as a base url when call `fetch`
         getCaptchaIframeURL: () => `${config.get().server}/api/v2/captcha/?t=${+new Date()}`,

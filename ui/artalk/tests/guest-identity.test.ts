@@ -44,7 +44,18 @@ describe('anonymous comment credential', () => {
     const server = 'https://comments.example.com/artalk'
     const token = user.getGuestToken(server, true)
     const opts = convertApiOptions({ server }, user)
-    for (const path of ['/comments', '/comments/1', '/notifies', '/notifies/read', '/user']) {
+    for (const path of [
+      '/comments',
+      '/comments/1',
+      '/notifies',
+      '/notifies/read',
+      '/user',
+      '/captcha/status',
+      '/votes/post/1/up',
+      '/upload',
+      '/auth/email/send',
+      '/sso/exchange',
+    ]) {
       await Fetch(opts, `${server}/api/v2${path}`)
       expect(
         new Headers(vi.mocked(fetch).mock.calls.at(-1)![1]?.headers).get('X-Artalk-Guest'),
@@ -53,7 +64,6 @@ describe('anonymous comment credential', () => {
     for (const url of [
       `${server}/api/v2/pages/pv`,
       `${server}/api/v2/stat`,
-      `${server}/api/v2/auth/email/login`,
       'https://evil.example.com/artalk/api/v2/comments',
       'https://comments.example.com/artalk/api/v2-other/comments',
     ]) {
@@ -67,7 +77,7 @@ describe('anonymous comment credential', () => {
     await Fetch(opts, `${server}/api/v2/comments`, { method: 'POST' })
     const headers = new Headers(vi.mocked(fetch).mock.calls.at(-1)![1]?.headers)
     expect(headers.get('Authorization')).toBe('Bearer login-token')
-    expect(headers.has('X-Artalk-Guest')).toBe(false)
+    expect(headers.get('X-Artalk-Guest')).toBe(token)
   })
 
   it('keeps the current page usable when credential storage is blocked', async () => {

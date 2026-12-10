@@ -14,6 +14,8 @@ type CheckerConf struct {
 type User struct {
 	ID string
 	IP string
+	// 验证码状态的存储键 (稳定身份, 见 common.VerifyKey); 为空时回退使用 IP
+	Key string
 }
 
 type CaptchaType = int

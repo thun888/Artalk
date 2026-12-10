@@ -182,6 +182,10 @@ captcha:
   action_limit: 3
   # Sıfırlama Zaman Aşımı (işlem sayacını sıfırlama süresi. birim: saniye, devre dışı bırakmak için -1 yapın)
   action_reset: 60
+  # Doğrulama Ömrü (doğrulama geçtiğinin geçerli olma süresi. birim: saniye, 0 = tek seferlik)
+  verify_ttl: 0
+  # Doğrulama Anahtarı ("auto" = oturum açmış kullanıcı/misafir kimliği tercih edilir, IP'ye geri döner; "ip" = yalnızca IP)
+  verify_key: auto
   # Turnstile
   # (https://www.cloudflare.com/products/turnstile/)
   turnstile:

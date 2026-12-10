@@ -29,6 +29,7 @@ type LimiterConf struct {
 	AlwaysMode          bool // 总是需要验证码模式 (允许零次操作时开启)
 	MaxActionDuringTime int  // 时间范围内允许多少次操作 (激活验证码所需调用 Log 函数次数)
 	ResetTimeout        int  // 重置超时，单位 s (当你想当评论 n 次后一直需要验证码，可以将时间设置得足够大，或是 -1)
+	VerifyTTL           int  // 验证通过有效期，单位 s (0 = 一次性: 放行一次后即消耗)
 }
 
 func NewLimiter(conf *LimiterConf) *Limiter {
@@ -45,12 +46,12 @@ func NewLimiter(conf *LimiterConf) *Limiter {
 // 请求是否需要验证码
 //
 // Notice: call IsPass will trigger a write operation.
-func (l *Limiter) IsPass(ip string) bool {
+func (l *Limiter) IsPass(ip, key string) bool {
 	// =======================
 	//  总是需要验证码模式
 	// =======================
 	if l.conf.AlwaysMode {
-		return l.isVerified(ip)
+		return l.isVerified(key)
 	}
 
 	// =======================
@@ -74,10 +75,12 @@ func (l *Limiter) IsPass(ip string) bool {
 
 // 记录操作
 // (请勿在 IsNeedVerify 函数被调用之前执行 Log)
-func (l *Limiter) Log(ip string) {
-	l.increaseCount(ip)      // 操作次数 +1
-	l.logTime(ip)            // 更新最后操作时间
-	l.setVerified(ip, false) // 重置已验证状态为 false
+func (l *Limiter) Log(ip, key string) {
+	l.increaseCount(ip) // 操作次数 +1
+	l.logTime(ip)       // 更新最后操作时间
+	if l.conf.VerifyTTL <= 0 {
+		l.setVerified(key, false) // 重置已验证状态为 false
+	}
 }
 
 // 重置操作记录
@@ -87,13 +90,13 @@ func (l *Limiter) ResetLog(ip string) {
 }
 
 // 验证成功操作
-func (l *Limiter) MarkVerifyPassed(ip string) {
+func (l *Limiter) MarkVerifyPassed(ip, key string) {
 	l.setCount(ip, l.conf.MaxActionDuringTime-1) // 仅放行操作一次（而不是归零）
-	l.setVerified(ip, true)
+	l.setVerified(key, true)
 }
 
 // 验证失败操作
-func (l *Limiter) MarkVerifyFailed(ip string) {
-	l.Log(ip) // 记录操作
-	l.setVerified(ip, false)
+func (l *Limiter) MarkVerifyFailed(ip, key string) {
+	l.Log(ip, key) // 记录操作
+	l.setVerified(key, false)
 }

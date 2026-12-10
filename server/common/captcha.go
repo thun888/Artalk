@@ -18,13 +18,14 @@ func GetLimiter(c *fiber.Ctx) (lmt *limiter.Limiter, err error) {
 	return l, nil
 }
 
-func NewCaptchaChecker(app *core.App, c *fiber.Ctx) captcha.Checker {
+func NewCaptchaChecker(app *core.App, c *fiber.Ctx, verifyKey string) captcha.Checker {
 	user, _ := GetUserByReq(app, c)
 	return captcha.NewCaptchaChecker(&captcha.CheckerConf{
 		CaptchaConf: app.Conf().Captcha,
 		User: captcha.User{
-			ID: fmt.Sprint(user.ID),
-			IP: c.IP(),
+			ID:  fmt.Sprint(user.ID),
+			IP:  c.IP(),
+			Key: verifyKey,
 		},
 	})
 }
@@ -48,18 +49,19 @@ func LimiterGuard(app *core.App, handler fiber.Handler) fiber.Handler {
 
 		// 检测是否需要验证码
 		ip := c.IP()
-		if limiter.IsPass(ip) {
+		verifyKey := VerifyKey(app, c)
+		if limiter.IsPass(ip, verifyKey) {
 			// 无需验证码
 			err := handler(c)
 
 			if c.Method() != fiber.MethodOptions { // 忽略 Options 请求
-				limiter.Log(ip) // 记录操作
+				limiter.Log(ip, verifyKey) // 记录操作
 			}
 
 			return err
 		} else {
 			// create new captcha checker instance
-			cap := NewCaptchaChecker(app, c)
+			cap := NewCaptchaChecker(app, c, verifyKey)
 
 			// response need captcha check
 			respData := Map{

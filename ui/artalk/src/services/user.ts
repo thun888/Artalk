@@ -11,7 +11,12 @@ export const UserService: ArtalkPlugin = (ctx) => {
           ctx.trigger('user-changed', data)
         },
       })
-      config.watchConf(['server'], () => user.getData())
+      // 提前创建访客密钥，使验证码/投票/上传等请求同样携带稳定身份
+      user.getGuestToken(config.get().server, true)
+      config.watchConf(['server'], () => {
+        user.getData()
+        user.getGuestToken(config.get().server, true)
+      })
       ctx.on('unmounted', () => user.dispose())
       return user
     },

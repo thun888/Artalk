@@ -179,6 +179,8 @@ type CaptchaConf struct {
 	ActionTimeout int           `koanf:"action_timeout" json:"-"` // @deprecated 已废弃 (请使用 ActionReset)
 	ActionReset   int           `koanf:"action_reset" json:"action_reset"`
 	ActionLimit   int           `koanf:"action_limit" json:"action_limit"`
+	VerifyTTL     int           `koanf:"verify_ttl" json:"verify_ttl"` // 验证通过有效期，单位 s (0 = 一次性)
+	VerifyKey     string        `koanf:"verify_key" json:"verify_key"` // 验证状态键控: auto | ip
 	Turnstile     TurnstileConf `koanf:"turnstile" json:"turnstile"`
 	ReCaptcha     ReCaptchaConf `koanf:"recaptcha" json:"recaptcha"`
 	HCaptcha      HCaptchaConf  `koanf:"hcaptcha" json:"hcaptcha"`

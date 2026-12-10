@@ -11,13 +11,13 @@ func TestLimiter(t *testing.T) {
 	const myIP = "127.0.0.1"
 
 	assertPassAndLog := func(t *testing.T, limiter *Limiter) {
-		if assert.True(t, limiter.IsPass(myIP)) {
-			limiter.Log(myIP)
+		if assert.True(t, limiter.IsPass(myIP, myIP)) {
+			limiter.Log(myIP, myIP)
 		}
 	}
 	assertPrevent := func(t *testing.T, limiter *Limiter) {
 		for i := 0; i < 100; i++ {
-			assert.False(t, limiter.IsPass(myIP))
+			assert.False(t, limiter.IsPass(myIP, myIP))
 		}
 	}
 
@@ -47,15 +47,15 @@ func TestLimiter(t *testing.T) {
 		t.Run("User Verify Pass", func(t *testing.T) {
 			assertPrevent(t, limiter)
 
-			limiter.MarkVerifyPassed(myIP)
+			limiter.MarkVerifyPassed(myIP, myIP)
 			assertPassAndLog(t, limiter)
-			assert.False(t, limiter.IsPass(myIP), "need verify immediately after user pass verify and commented")
+			assert.False(t, limiter.IsPass(myIP, myIP), "need verify immediately after user pass verify and commented")
 		})
 
 		t.Run("User Verify Fail", func(t *testing.T) {
 			assertPrevent(t, limiter)
 
-			limiter.MarkVerifyFailed(myIP)
+			limiter.MarkVerifyFailed(myIP, myIP)
 			assertPrevent(t, limiter)
 		})
 	})
@@ -95,7 +95,7 @@ func TestLimiter(t *testing.T) {
 		assertPrevent(t, limiter)
 
 		// test mark verify passed
-		limiter.MarkVerifyPassed(myIP)
+		limiter.MarkVerifyPassed(myIP, myIP)
 
 		assertPassAndLog(t, limiter)
 
@@ -106,13 +106,13 @@ func TestLimiter(t *testing.T) {
 
 		// test mark verify field
 		for i := 0; i < 100; i++ {
-			limiter.MarkVerifyFailed(myIP)
+			limiter.MarkVerifyFailed(myIP, myIP)
 			assertPrevent(t, limiter)
-			limiter.Log(myIP)
+			limiter.Log(myIP, myIP)
 		}
 
 		// test mark verify passed after fail marked
-		limiter.MarkVerifyPassed(myIP)
+		limiter.MarkVerifyPassed(myIP, myIP)
 		assertPassAndLog(t, limiter)
 
 		for i := 0; i < 100; i++ {
